@@ -24,5 +24,4 @@ script = ExtResource("1_6boon")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=93614073]
 self_modulate = Color(1, 1, 1, 0.78431374)
-tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 tile_set = SubResource("TileSet_g4v7s")

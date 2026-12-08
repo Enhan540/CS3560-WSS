@@ -33,9 +33,8 @@ func _ready() -> void:
 	player.vision = vision
 	player.brain = brain
 
-	GameManager.path.append(GameManager.current_position)
+	GameManager.path = [GameManager.current_position]
 	fog.generate_fog()
-
 # UNHANDLED INPUT
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:

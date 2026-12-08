@@ -6,6 +6,7 @@ var clear: Array[Vector2i]
 @onready var fog: TileMapLayer = $TileMapLayer
 
 func _ready() -> void:
+	fog.clear()
 	width = GameManager.map_width
 	height = GameManager.map_height
 	#cautious
@@ -25,12 +26,10 @@ func generate_fog() -> void:
 	fog.clear()
 	for y in range(height):
 		for x in range(width):
-			if clear.any(func(n): return (n+GameManager.current_position) == Vector2i(x,y)):
-				print(x,y)
-				continue
-			elif GameManager.path.any(func(n): return n == Vector2i(x,y)):
-				#print("path")
+			if GameManager.path.any(func(n): return n == Vector2i(x,y)):
 				fog.set_cell(Vector2i(x,y), 0, Vector2i(0,0))
+			elif clear.any(func(n): return (n+GameManager.current_position) == Vector2i(x,y)):
+				continue
 			else:
 				#print("fog")
 				fog.set_cell(Vector2i(x,y), 0, Vector2i(1,0))
