@@ -77,17 +77,6 @@ func apply_tile_bonuses(tile_state: Dictionary, diff: Difficulty) -> void:
 
 	_sync_and_notify()
 
-# REST
-func rest(tile_data: TileData, strength_gain: int = 6) -> void:
-	if tile_data != null:
-		var food_half := maxi(1, int(tile_data.get_custom_data("food_cost")) / 2)
-		var water_half := maxi(1, int(tile_data.get_custom_data("water_cost")) / 2)
-		current_food = max(0, current_food - food_half)
-		current_water = max(0, current_water - water_half)
-
-	current_strength = min(max_strength, current_strength + strength_gain)
-	_sync_and_notify()
-
 # IS DEAD
 #	checks if player is dead
 func is_dead() -> bool:
