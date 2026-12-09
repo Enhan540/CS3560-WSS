@@ -79,7 +79,7 @@ func rest() -> void:
 	var costs: Vector2i = _rest_costs()
 	player.current_food = max(0, player.current_food - costs.x)
 	player.current_water = max(0, player.current_water - costs.y)
-	player.current_strength = min(player.max_strength, player.current_strength + 2)
+	player.current_strength = min(player.max_strength, player.current_strength + 6)
 	player._sync_and_notify()
 
 func _is_backtrack(move: String) -> bool:
@@ -130,7 +130,7 @@ class Survival extends Brain:
 		if player == null or vision == null or world_map == null:
 			return
 
-		var low_stat: int = 15
+		var low_stat: int = 25
 		if player.current_strength < low_stat and can_afford_rest():
 			rest()
 			return
@@ -189,7 +189,7 @@ class RandomBrain extends Brain:
 			return
 
 		# Rest if strength is critically low so RandomBrain can recover to keep exploring
-		if player.current_strength < 5 and can_afford_rest():
+		if player.current_strength < 10 and can_afford_rest():
 			rest()
 			return
 
