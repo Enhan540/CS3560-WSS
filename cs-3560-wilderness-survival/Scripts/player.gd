@@ -64,27 +64,17 @@ func deduct_cost(tile_data: TileData) -> void:
 # APPLY TILE BONUSES
 #	add water, food, or gold costs for the given tile data
 func apply_tile_bonuses(tile_state: Dictionary, diff: Difficulty) -> void:
+	print("apply_tile_bonuses pos:", current_position, " | state:", tile_state, " | diff:", diff)
 	if tile_state.is_empty() or diff == null:
 		return
 
-	current_food = _apply_capped_bonus(current_food, max_food, tile_state, "food", diff)
-	current_water = _apply_capped_bonus(current_water, max_water, tile_state, "water", diff)
+	current_food = _apply_capped_bonus(current_food, max_food, tile_state, "food_bonus", diff)
+	current_water = _apply_capped_bonus(current_water, max_water, tile_state, "water_bonus", diff)
 
 	if _can_claim_bonus(tile_state, "gold"):
 		var gold_amount := _scaled_bonus(float(tile_state.get("gold_bonus", 0)), diff.multiplier)
 		current_gold += gold_amount
 
-	_sync_and_notify()
-
-# REST
-func rest(tile_data: TileData, strength_gain: int = 6) -> void:
-	if tile_data != null:
-		var food_half := maxi(1, int(tile_data.get_custom_data("food_cost")) / 2)
-		var water_half := maxi(1, int(tile_data.get_custom_data("water_cost")) / 2)
-		current_food = max(0, current_food - food_half)
-		current_water = max(0, current_water - water_half)
-
-	current_strength = min(max_strength, current_strength + strength_gain)
 	_sync_and_notify()
 
 # IS DEAD

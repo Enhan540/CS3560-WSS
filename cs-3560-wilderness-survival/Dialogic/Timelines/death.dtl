@@ -1,1 +1,3 @@
 [color=green]PLAYER[/color] ran out of [color=yellow]FOOD[/color] or [color=yellow]WATER[/color].
+[signal arg="res://Scenes/Menus/game_over.tscn"]
+[end_timeline]

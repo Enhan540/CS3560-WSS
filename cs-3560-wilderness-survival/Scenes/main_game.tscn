@@ -4,11 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://bbovkx37wids5" path="res://Scenes/map.tscn" id="2_pu3va"]
 [ext_resource type="PackedScene" uid="uid://dw07bwjs2y8qm" path="res://Scenes/player.tscn" id="3_6j5ir"]
 [ext_resource type="PackedScene" uid="uid://otq8c16jie6l" path="res://Scenes/stats.tscn" id="4_mgc0q"]
+[ext_resource type="PackedScene" uid="uid://c3aiuln3v8yuj" path="res://Scenes/fog_of_war.tscn" id="5_mgc0q"]
 
 [node name="mainGame" type="Node2D" unique_id=1990377340]
 script = ExtResource("1_l756w")
 
 [node name="Map" parent="." unique_id=1430810478 instance=ExtResource("2_pu3va")]
+
+[node name="FogOfWar" parent="." unique_id=1249176323 instance=ExtResource("5_mgc0q")]
 
 [node name="Player" parent="." unique_id=332703515 instance=ExtResource("3_6j5ir")]
 

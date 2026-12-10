@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://cu7vd1i1txp12" path="res://Assets/menuButtonTheme.tres" id="2_i44u3"]
 [ext_resource type="FontFile" uid="uid://dv87l6omv2w4g" path="res://Assets/PressStart2P-Regular.ttf" id="2_lhmql"]
 [ext_resource type="Script" uid="uid://bulugbu38bx2e" path="res://Scripts/settings_menu.gd" id="4_aaqfp"]
+[ext_resource type="AudioStream" uid="uid://ceckd75h3bqsl" path="res://Sounds/ui_stuff.mp3" id="5_cl26u"]
 
 [node name="Settings" type="Control" unique_id=70272530]
 layout_mode = 3
@@ -162,6 +163,9 @@ grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("2_i44u3")
 text = "EXIT"
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1550392264]
+stream = ExtResource("5_cl26u")
 
 [connection signal="value_changed" from="VBoxContainer/MapSize/HBoxContainer/Width" to="." method="_on_width_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/MapSize/HBoxContainer/Height" to="." method="_on_height_value_changed"]

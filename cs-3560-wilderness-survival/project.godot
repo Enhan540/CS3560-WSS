@@ -19,17 +19,16 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://cff0tn1paqmjg"
 Dialogic="*uid://ds2q0uclmolvu"
+MainMusicLoop="*uid://cc5kngf2rqwst"
+UiPress="*uid://bnnltv3n4o5li"
 
 [dialogic]
 
 directories/dch_directory={}
 directories/dtl_directory={
 "death": "res://Dialogic/Timelines/death.dtl",
-"east": "res://Dialogic/Timelines/east.dtl",
 "example": "res://Dialogic/Timelines/example.dtl",
-"north": "res://Dialogic/Timelines/north.dtl",
-"rest": "res://Dialogic/Timelines/rest.dtl",
-"south": "res://Dialogic/Timelines/south.dtl",
+"turn_log": "res://Dialogic/Timelines/turn_log.dtl",
 "won": "res://Dialogic/Timelines/won.dtl"
 }
 layout/style_directory={
@@ -39,6 +38,9 @@ layout/style_directory={
 glossary/default_case_sensitive=true
 layout/style_list=["res://Dialogic/Styles/default.tres"]
 layout/default_style="res://Dialogic/Styles/default.tres"
+variables={
+"action_log": ""
+}
 
 [display]
 
@@ -57,6 +59,7 @@ folder_colors={
 "res://Dialogic/": "yellow",
 "res://Scenes/": "green",
 "res://Scripts/": "blue",
+"res://Sounds/": "pink",
 "res://addons/": "teal"
 }
 
@@ -82,3 +85,4 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.30588236, 0.75686276, 0.75686276, 1)

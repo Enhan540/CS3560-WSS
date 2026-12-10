@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c3aiuln3v8yuj"]
+
+[ext_resource type="Script" uid="uid://cvepea8ys1atu" path="res://Scripts/fog_of_war.gd" id="1_6boon"]
+[ext_resource type="Texture2D" uid="uid://cgrvlr08oqym1" path="res://Assets/fogTiles.png" id="2_5ntqp"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x0n7r"]
+texture = ExtResource("2_5ntqp")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_x0n7r")
+
+[node name="FogOfWar" type="Node2D" unique_id=1249176323]
+script = ExtResource("1_6boon")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=93614073]
+self_modulate = Color(1, 1, 1, 0.78431374)
+tile_set = SubResource("TileSet_g4v7s")

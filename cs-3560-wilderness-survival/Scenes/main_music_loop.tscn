@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cc5kngf2rqwst"]
+
+[ext_resource type="AudioStream" uid="uid://4ohho657daw8" path="res://Sounds/music_loop.mp3" id="1_4opju"]
+
+[node name="Main Music Loop" type="AudioStreamPlayer" unique_id=138387794]
+stream = ExtResource("1_4opju")
+volume_db = -5.018
+autoplay = true
+parameters/looping = true

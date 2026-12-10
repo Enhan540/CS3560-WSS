@@ -1,2 +1,5 @@
 [color=green]PLAYER[/color] made it to the [color=yellow]EAST[/color].
+audio "res://Sounds/yippee.mp3" [volume="0.0"]
 YIPPEE!
+[signal arg="res://Scenes/Menus/game_over.tscn"]
+[end_timeline]

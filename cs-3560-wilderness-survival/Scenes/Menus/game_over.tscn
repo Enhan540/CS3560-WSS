@@ -3,6 +3,7 @@
 [ext_resource type="LabelSettings" uid="uid://cpskktg4jspab" path="res://Assets/menuTitleSettings.tres" id="1_b7003"]
 [ext_resource type="Script" uid="uid://c5t7hi3ywj7rn" path="res://Scripts/game_over.gd" id="1_frso8"]
 [ext_resource type="Theme" uid="uid://cu7vd1i1txp12" path="res://Assets/menuButtonTheme.tres" id="2_frso8"]
+[ext_resource type="AudioStream" uid="uid://ceckd75h3bqsl" path="res://Sounds/ui_stuff.mp3" id="4_prjnw"]
 
 [node name="GameOver" type="Control" unique_id=1243075805]
 layout_mode = 3
@@ -65,6 +66,9 @@ text = "MENU"
 layout_mode = 2
 theme = ExtResource("2_frso8")
 text = "QUIT"
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1868037563]
+stream = ExtResource("4_prjnw")
 
 [connection signal="pressed" from="VBoxContainer/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]

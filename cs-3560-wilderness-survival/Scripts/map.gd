@@ -14,29 +14,31 @@ var difficulty := Difficulty.new(level)
 var tile_states: Dictionary = {}
 
 # READY
-#	sets width and height of the map
-#	calls generate map
+# sets width and height of the map, then generates tiles and states
 func _ready() -> void:
 	width = GameManager.map_width
 	height = GameManager.map_height
 	generate_map()
 
 # GENERATE MAP
-#	generates a randomized map width x height
+# generates a randomized map (width x height) and populates tile_states
 func generate_map() -> void:
-	for i in range (height):
-		for j in range (width):
-			# position in the map
-			var coords = Vector2i(i, j)
-			# tile source id
-			var source_id = 0
-			# atlas coordinates in tile map texture
-			var atlas_coords = Vector2i(choose_terrain(difficulty.multiplier), 0)
+	tile_states.clear()
+	var source_id: int = 0
+
+	for y in range(height):
+		for x in range(width):
+			var coords := Vector2i(x, y)
+			var atlas_x: int = choose_terrain(difficulty.multiplier)
+			var atlas_coords := Vector2i(atlas_x, 0)
 			map.set_cell(coords, source_id, atlas_coords)
 
+			var tile_data: TileData = get_cell_data(coords)
+			tile_states[coords] = _create_tile_state(tile_data, difficulty)
+
 # CHOOSE TERRAIN
-#	Random probability for the map
-func choose_terrain(multiplier: float):
+# Random probability for the map
+func choose_terrain(multiplier: float) -> int:
 	var r := randf()
 	if r > 0.55 * multiplier:
 		return 1
@@ -66,7 +68,17 @@ func get_cell_data(coords: Vector2i) -> TileData:
 func get_tile_state(coords: Vector2i) -> Dictionary:
 	if not is_in_bounds(coords):
 		return {}
-	return tile_states.get(coords, {})
+
+	if tile_states.has(coords) and not tile_states[coords].is_empty():
+		return tile_states[coords]
+
+	var tile_data: TileData = get_cell_data(coords)
+	if tile_data == null:
+		return {}
+
+	var built_state: Dictionary = _create_tile_state(tile_data, difficulty)
+	tile_states[coords] = built_state
+	return built_state
 
 # MAP TO LOCAL
 # Exposes TileMapLayer local position conversion for world entities like Player
@@ -74,7 +86,6 @@ func map_to_local(coords: Vector2i) -> Vector2:
 	return map.map_to_local(coords)
 
 # CREATE TILE STATE
-#	
 func _create_tile_state(tile_data: TileData, diff: Difficulty) -> Dictionary:
 	if tile_data == null or diff == null:
 		return {}
@@ -87,9 +98,9 @@ func _create_tile_state(tile_data: TileData, diff: Difficulty) -> Dictionary:
 		"food_bonus": int(tile_data.get_custom_data("food_bonus")),
 		"water_bonus": int(tile_data.get_custom_data("water_bonus")),
 		"gold_bonus": int(tile_data.get_custom_data("gold_bonus")),
-		"food_repeating": randf() < food_chance,
-		"water_repeating": randf() < water_chance,
-		"gold_repeating": false,
+		"food_repeat": randf() < food_chance,
+		"water_repeat": randf() < water_chance,
+		"gold_repeat": false,
 		"food_available": true,
 		"water_available": true,
 		"gold_available": true,

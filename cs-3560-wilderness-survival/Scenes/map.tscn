@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dw2xbc3gwhepn" path="res://Scripts/map.gd" id="2_26yhd"]
 
 [node name="Map" type="Node2D" unique_id=1430810478]
+modulate = Color(0.77033985, 0.8216902, 0.99999815, 1)
 script = ExtResource("2_26yhd")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2077627187]
