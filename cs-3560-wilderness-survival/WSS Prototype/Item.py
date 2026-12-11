@@ -144,7 +144,12 @@ class Water(Item):
         if(water_bonus % 1 >= 0.5):
             self.water_bonus = math.ceil(water_bonus)
         else:
-             self.water_bonus = math.floor(water_bonus)
+            self.water_bonus = math.floor(water_bonus)
+        
+        if(self.water_bonus == 0):
+            self.repeating = False
+            self.one_time = False
+
 
     def add_water_bonus(self, player):
 
@@ -184,6 +189,10 @@ class Food(Item):
             self.food_bonus = math.ceil(food_bonus)
         else:
             self.food_bonus = math.floor(food_bonus)
+
+        if(self.food_bonus == 0):
+            self.repeating = False
+            self.one_time = False
 
     def add_food_bonus(self, player):
 
