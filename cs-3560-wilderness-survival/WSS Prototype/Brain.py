@@ -157,7 +157,8 @@ class Brain():
 
         for turn in range(5):
 
-            gold_offer = min(gold_offer, self.player.current_gold)
+            # does not offer more than player's own price limit or more than it has
+            gold_offer = min(gold_offer, self.player.current_gold, math.floor(most_to_pay))
             offer = Offer({"gold": gold_offer}, {need: amount})
             answer, counter = trader.respond(offer)
 
