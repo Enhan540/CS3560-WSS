@@ -3,7 +3,7 @@ import Item
 import random
 
 # added a rate for having items to spawn on a tile
-ITEM_RATE = 0.3
+ITEM_CHANCE = 0.3
 
 class Terrain():
 
