@@ -1,5 +1,6 @@
 import math
 import random
+from Item import Offer, RESOURCE_WORTH
 
 class Brain():
 
@@ -115,6 +116,76 @@ class Brain():
         )
 
         print("Player rested!")
+    
+    # The scarcer of water and food (as a share of its max), or
+    # None if both are at least half full
+    def scarcest_need(self):
+
+        water = self.player.current_water / self.player.max_water
+        food = self.player.current_food / self.player.max_food
+
+        if(min(water, food) >= 0.5):
+            return None
+
+        if(water <= food):
+            return "water"
+
+        return "food"
+
+    # Trade gold for water or food with a trader on the current square
+    def try_trade(self):
+
+        x = self.player.position.x
+        y = self.player.position.y
+        trader = self.vision.ter_list[y][x].trader
+
+        need = self.scarcest_need()
+
+        if(trader is None or need is None or self.player.current_gold < 1):
+            return False
+
+        # Ask for a few units. Open with a low offer of gold and never
+        # pay more than 1.6 times what the units are worth
+        amount = max(1, min(5, getattr(self.player, "max_" + need)
+                               - getattr(self.player, "current_" + need)))
+        worth = amount * RESOURCE_WORTH[need]
+        most_to_pay = worth * 1.6
+        gold_offer = max(1, math.ceil(worth * 0.7))
+
+        # Start a new negotiation
+        trader.start_trade()
+
+        for turn in range(5):
+
+            # does not offer more than player's own price limit or more than it has
+            gold_offer = min(gold_offer, self.player.current_gold, math.floor(most_to_pay))
+            offer = Offer({"gold": gold_offer}, {need: amount})
+            answer, counter = trader.respond(offer)
+
+            if(answer == "accept"):
+                offer.apply(self.player)
+                print(f"Player traded {gold_offer} gold for {amount} {need}!")
+                return True
+
+            if(answer == "reject"):
+                print("Trader walked away!")
+                return False
+
+            # The trader countered by asking for more gold
+            asked = counter.give["gold"]
+
+            if(asked > self.player.current_gold):
+                return False
+
+            if(asked <= most_to_pay):
+                counter.apply(self.player)
+                print(f"Player traded {asked} gold for {amount} {need}!")
+                return True
+
+            # Too expensive, so meet the trader halfway
+            gold_offer = (gold_offer + asked + 1) // 2
+
+        return False
 
     # Try east first, then other available moves
     def normal_move(self):
@@ -140,6 +211,9 @@ class Survival(Brain):
     def make_move(self):
         low_stat = 15
         best_move = None
+
+        # Trade first if standing on a trader and in need
+        self.try_trade()
 
         # Look for water if water is running low
         if (self.player.current_water < low_stat and

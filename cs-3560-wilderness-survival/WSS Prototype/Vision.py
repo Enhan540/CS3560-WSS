@@ -251,8 +251,25 @@ class Cautious(Vision):
             
         return best_move
 
-    def closestTrader(): 
-        pass
+    def closest_trader(self): 
+        smallest_cost = float("inf")
+        best_move = "None"      # what we return if no trader is visible
+
+        for terrain, move in self.field_vision:
+
+            # Skip squares without a trader
+            if(terrain.trader is None):
+                continue
+
+            # Cheapest movement cost wins, and East wins a tie
+            # (east is the direction the player wants to go anyway)
+            if(terrain.movement_cost < smallest_cost
+               or (terrain.movement_cost == smallest_cost and move == "East")):
+
+                smallest_cost = terrain.movement_cost
+                best_move = move
+
+        return best_move
 
     def easiest_path(self):
         smallest_cost = float("inf")
@@ -463,8 +480,14 @@ class Cautious(Vision):
             
         return best_move
 
-    def secondClosestTrader(): 
-        pass 
+    def second_closest_trader(self): 
+        # Prefer going east if there is a trader there
+        for terrain, move in self.field_vision:
+            if(move == "East" and terrain.trader is not None):
+                return "East"
+
+        # Otherwise fall back to the closest one
+        return self.closest_trader() 
 
 
 

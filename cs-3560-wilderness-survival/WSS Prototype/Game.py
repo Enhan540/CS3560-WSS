@@ -4,6 +4,7 @@ from Difficulty import Difficulty
 import random
 import Vision
 import Brain
+import Item
 
 # Continuously, ask the user for the difficulty
 while(True):
@@ -53,6 +54,21 @@ for i in range(height):
             ter_list[i][j] = (Terrain.Swamp(difficulty))
         else:
             ter_list[i][j] = (Terrain.Mountain(difficulty))
+
+# Place a few traders. The harder the difficulty, the fewer there are
+trader_types = [Item.FairTrader, Item.GreedyTrader, Item.MoodyTrader]
+
+# Visit every tile
+for i in range(height):
+
+    for j in range(width):
+
+        # Each tile has a chance of getting a trader. Dividing by the
+        # difficulty multiplier makes hard maps have fewer of them
+        if(random.random() < 0.06 / difficulty.multiplier):
+
+            # Pick one of the three trader kinds at random and create it
+            ter_list[i][j].trader = random.choice(trader_types)(difficulty)
 
 # Ask the user for the vision
 # vision = input("What kind of vision should the player have? "
