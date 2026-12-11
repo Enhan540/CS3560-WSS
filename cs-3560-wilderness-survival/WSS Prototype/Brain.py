@@ -145,11 +145,11 @@ class Brain():
             return False
 
         # Ask for a few units. Open with a low offer of gold and never
-        # pay more than 1.4 times what the units are worth
+        # pay more than 1.6 times what the units are worth
         amount = max(1, min(5, getattr(self.player, "max_" + need)
                                - getattr(self.player, "current_" + need)))
         worth = amount * RESOURCE_WORTH[need]
-        most_to_pay = worth * 1.4
+        most_to_pay = worth * 1.6
         gold_offer = max(1, math.ceil(worth * 0.7))
 
         # Start a new negotiation
