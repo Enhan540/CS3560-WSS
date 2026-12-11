@@ -4,6 +4,7 @@ extends Node2D
 @onready var player: Node2D = $Player
 @onready var map: TileMapLayer = $Map/TileMapLayer
 @onready var fog: Node2D = $FogOfWar
+@onready var resources: Node2D = $ResourceTiles
 @onready var world_map: Map = $Map
 
 # Difficulty
@@ -35,6 +36,8 @@ func _ready() -> void:
 
 	GameManager.path = [GameManager.current_position]
 	fog.generate_fog()
+	resources.generate_resources()
+	
 # UNHANDLED INPUT
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -55,6 +58,7 @@ func step_turn() -> void:
 	current_position = player.current_position
 	GameManager.path.append(GameManager.current_position)
 	fog.generate_fog()
+	resources.generate_resources()
 	
 	Dialogic.VAR.action_log = brain.last_action
 	Dialogic.start("res://Dialogic/Timelines/turn_log.dtl")

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dqh78kf6lt5m8"]
+
+[ext_resource type="Script" uid="uid://dqsm5eqbml38w" path="res://Scripts/resource_tiles.gd" id="1_lb6s6"]
+[ext_resource type="Texture2D" uid="uid://i1tujpfgodgy" path="res://Assets/resourceTiles.png" id="2_4eftb"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x0plf"]
+texture = ExtResource("2_4eftb")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_x0plf")
+
+[node name="ResourceTiles" type="Node2D" unique_id=934572364]
+script = ExtResource("1_lb6s6")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1101769877]
+tile_set = SubResource("TileSet_g4v7s")

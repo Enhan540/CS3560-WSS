@@ -35,6 +35,16 @@ func generate_map() -> void:
 
 			var tile_data: TileData = get_cell_data(coords)
 			tile_states[coords] = _create_tile_state(tile_data, difficulty)
+			print(tile_states[coords])
+			var tempGold = tile_states[coords].get("gold_bonus",0)
+			var tempWater = tile_states[coords].get("water_bonus",0)
+			var tempFood = tile_states[coords].get("food_bonus",0)
+			if tempFood == max(tempGold, max(tempWater, tempFood)):
+				GameManager.foodLocations.append(coords)
+			elif tempWater == max(tempGold, max(tempWater, tempFood)):
+				GameManager.waterLocations.append(coords)
+			elif tempGold == max(tempGold, max(tempWater, tempFood)):
+				GameManager.goldLocations.append(coords)
 
 # CHOOSE TERRAIN
 # Random probability for the map

@@ -15,3 +15,6 @@ var current_water: int
 var current_gold: int
 var current_position: Vector2i
 var path: Array[Vector2i]
+var goldLocations: Array[Vector2i]
+var waterLocations: Array[Vector2i]
+var foodLocations: Array[Vector2i]
